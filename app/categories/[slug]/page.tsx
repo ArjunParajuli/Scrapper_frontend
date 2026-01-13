@@ -5,10 +5,13 @@ import { useCategories } from '@/hooks/useCategories';
 import { CategoryCard } from '@/components/CategoryCard';
 import { Skeleton } from '@/components/Skeleton';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { useTrackHistory } from '@/store/useTrackHistory';
+
 
 export default function CategoryPage() {
   const { slug } = useParams<{ slug: string }>();
   const { data, isLoading, error } = useCategories(slug);
+  useTrackHistory(['Home', slug]);
 
   const breadcrumbs = [
     { label: 'Home', href: '/' },

@@ -3,6 +3,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchNavigation } from '@/lib/queries';
 import Link from 'next/link';
+import { useTrackHistory } from '@/store/useTrackHistory';
+
+useTrackHistory(['Home']);
 
 export default function HomePage() {
   const { data, isLoading, error } = useQuery({

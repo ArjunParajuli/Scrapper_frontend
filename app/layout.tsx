@@ -1,5 +1,6 @@
 import './globals.css';
 import Providers from './providers';
+import { RecentlyViewed } from '@/components/RecentlyViewed';
 
 export default function RootLayout({
   children,
@@ -9,8 +10,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <footer className="p-6 border-t">
+            <RecentlyViewed />
+          </footer>
+        </Providers>
       </body>
     </html>
   );
 }
+

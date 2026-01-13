@@ -8,6 +8,7 @@ import { Rating } from '@/components/Rating';
 import { ReviewList } from '@/components/ReviewList';
 import { RelatedProducts } from '@/components/RelatedProducts';
 import { Skeleton } from '@/components/Skeleton';
+import { useTrackHistory } from '@/store/useTrackHistory';
 
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -31,6 +32,8 @@ export default function ProductDetailPage() {
       </div>
     );
   }
+
+  useTrackHistory(['Home', data.title]);
 
   return (
     <main className="p-6 max-w-6xl mx-auto">

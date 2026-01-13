@@ -5,6 +5,7 @@ import { useProducts } from '@/hooks/useProducts';
 import { ProductCard } from '@/components/ProductCard';
 import { Skeleton } from '@/components/Skeleton';
 import { Pagination } from '@/components/Pagination';
+import { useTrackHistory } from '@/store/useTrackHistory';
 
 export default function ProductsPage() {
   const searchParams = useSearchParams();
@@ -41,6 +42,9 @@ export default function ProductsPage() {
   if (!data || data?.items.length === 0) {
     return <div className="p-6">No products found.</div>;
   }
+
+  useTrackHistory(['Home', category]);
+
 
   return (
     <main className="p-6">
